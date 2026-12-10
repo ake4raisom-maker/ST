@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#dc2626" />
+  <title>Safety Tag — ข้อมูลฉุกเฉิน</title>
+  <style>
+    :root {
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --green-border: #bbf7d0;
+      --blue: #2563eb;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Noto Sans Thai", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .app-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      padding-bottom: 32px;
+    }
+
+    /* Public Header (Hidden 5-tap trigger) */
+    .hero-header {
+      background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+      color: #fff;
+      padding: 20px 16px 24px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
+      user-select: none;
+      cursor: default;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      margin: 12px 0 2px;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.92;
+    }
+
+    .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 12px;
+    }
+
+    /* Profile + Blood Type */
+    .profile-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .profile-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .profile-name {
+      font-size: 21px;
+      font-weight: 800;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .profile-meta {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .blood-box {
+      flex-shrink: 0;
+      min-width: 76px;
+      text-align: center;
+      background: var(--red-soft);
+      border: 2px solid var(--red);
+      border-radius: 14px;
+      padding: 8px 10px;
+    }
+
+    .blood-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red-dark);
+      display: block;
+    }
+
+    .blood-val {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1.1;
+    }
+
+    /* Allergy Alert */
+    .allergy-card {
+      background: var(--red-soft);
+      border: 1.5px solid var(--red-border);
+    }
+
+    .allergy-card .card-title {
+      color: var(--red-dark);
+    }
+
+    .allergy-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: #991b1b;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    /* Medical Info */
+    .info-group {
+      margin-bottom: 12px;
+    }
+    .info-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .info-value {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    /* Contacts */
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .contact-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .contact-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .contact-rel {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    .btn-call {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .btn-call:active {
+      opacity: 0.85;
+    }
+
+    /* Hotlines */
+    .hotline-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-hotline {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 8px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .btn-hotline.ems { background: var(--red); }
+    .btn-hotline.police { background: #1e3a8a; }
+    .btn-hotline span { font-size: 20px; line-height: 1.1; }
+    .btn-hotline small { font-size: 12px; font-weight: 500; opacity: 0.92; margin-top: 2px; }
+
+    /* Modals & Overlays */
+    .hidden { display: none !important; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 340px;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .modal-desc {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Admin View */
+    .admin-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 90;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .admin-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding-bottom: 40px;
+    }
+
+    .admin-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #111827;
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .admin-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .btn-close-admin {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .admin-bar-title {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sync-pill {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #e5e7eb;
+      white-space: nowrap;
+    }
+    .sync-pill.cloud { background: #166534; color: #dcfce7; }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 12px;
+    }
+    .field:last-child { margin-bottom: 0; }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="password"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--red);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .flex-1-min0 {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-dark { background: #111827; color: #fff; }
+    .btn-light { background: #f3f4f6; color: #111827; border: 1px solid #d1d5db; }
+    .btn-full { width: 100%; }
+
+    .nfc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .byte-badge {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: #166534;
+      border: 1px solid var(--green-border);
+    }
+    .byte-badge.over {
+      background: var(--red-soft);
+      color: var(--red-dark);
+      border-color: var(--red-border);
+    }
+
+    .url-preview {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      word-break: break-all;
+      color: #374151;
+      margin-bottom: 10px;
+    }
+
+    .alert-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .alert-warn {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: #991b1b;
+    }
+    .alert-info {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .contact-edit-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      max-width: 90%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= PUBLIC VIEW (Emergency Card) ================= -->
+  <div class="app-wrap" id="publicView">
+    <header class="hero-header" id="secretTrigger">
+      <div class="hero-top">
+        <div class="hero-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>
+          SAFETY TAG • ข้อมูลฉุกเฉิน
+        </div>
+      </div>
+      <h1 class="hero-title">ข้อมูลทางการแพทย์ฉุกเฉิน</h1>
+      <p class="hero-sub">สำหรับผู้พบเห็นหรือเจ้าหน้าที่กู้ภัยเพื่อช่วยเหลือเบื้องต้น</p>
+    </header>
+
+    <main class="content">
+      <!-- Profile & Blood Type -->
+      <section class="card">
+        <div class="profile-row">
+          <div class="profile-info">
+            <h2 class="profile-name" id="vName">สมชาย ใจดี</h2>
+            <p class="profile-meta" id="vMeta">ชื่อเล่น: ชาย • อายุ 60 ปี</p>
+          </div>
+          <div class="blood-box">
+            <span class="blood-label">กรุ๊ปเลือด</span>
+            <span class="blood-val" id="vBlood">O</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Allergies -->
+      <section class="card allergy-card">
+        <h3 class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          ประวัติแพ้ยา / แพ้อาหาร
+        </h3>
+        <p class="allergy-text" id="vAllergy">ไม่มีประวัติแพ้ยา</p>
+      </section>
+
+      <!-- Medical Details -->
+      <section class="card">
+        <h3 class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          ข้อมูลสุขภาพและโรคประจำตัว
+        </h3>
+        <div class="info-group">
+          <div class="info-label">โรคประจำตัว</div>
+          <p class="info-value" id="vDisease">-</p>
+        </div>
+        <div class="info-group">
+          <div class="info-label">ยาที่ทานประจำ</div>
+          <p class="info-value" id="vMeds">-</p>
+        </div>
+        <div class="info-group">
+          <div class="info-label">หมายเหตุ / สิทธิการรักษา / รพ.ประจำ</div>
+          <p class="info-value" id="vNote">-</p>
+        </div>
+      </section>
+
+      <!-- Emergency Contacts -->
+      <section class="card">
+        <h3 class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          ผู้ติดต่อฉุกเฉิน (แตะเพื่อโทรออก)
+        </h3>
+        <div class="contact-list" id="vContacts"></div>
+      </section>
+
+      <!-- Emergency Hotlines -->
+      <section class="card">
+        <h3 class="card-title">สายด่วนฉุกเฉิน</h3>
+        <div class="hotline-grid">
+          <a href="tel:1669" class="btn-hotline ems">
+            <span>1669</span>
+            <small>การแพทย์ฉุกเฉิน</small>
+          </a>
+          <a href="tel:191" class="btn-hotline police">
+            <span>191</span>
+            <small>เหตุด่วนเหตุร้าย</small>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= PIN MODAL ================= -->
+  <div class="modal-backdrop hidden" id="pinModal">
+    <div class="modal-box">
+      <h3 class="modal-title">เข้าสู่ระบบหลังบ้าน</h3>
+      <p class="modal-desc">กรอกรหัส PIN เพื่อแก้ไขข้อมูล (เริ่มต้น: 1234)</p>
+      <div class="field">
+        <input type="password" id="pinInput" inputmode="numeric" maxlength="8" placeholder="กรอกรหัส PIN" style="text-align:center; font-size:20px; letter-spacing:6px;" />
+      </div>
+      <p id="pinError" style="color:var(--red); font-size:12px; text-align:center; margin:0 0 10px;" class="hidden">รหัส PIN ไม่ถูกต้อง</p>
+      <div class="row-2">
+        <button class="btn btn-light" type="button" id="btnCancelPin">ยกเลิก</button>
+        <button class="btn btn-primary" type="button" id="btnConfirmPin">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN PANEL ================= -->
+  <div class="admin-overlay hidden" id="adminView">
+    <div class="admin-wrap">
+      <div class="admin-bar">
+        <div class="admin-bar-left">
+          <button class="btn-close-admin" id="btnCloseAdmin" title="ปิด">✕</button>
+          <div class="admin-bar-title">หลังบ้าน • Tag: <span id="adminTagLabel">default</span></div>
+        </div>
+        <span class="sync-pill" id="syncBadge">โหมดในเครื่อง</span>
+      </div>
+
+      <div class="content">
+        <!-- Short Tag ID -->
+        <section class="card">
+          <h3 class="card-title">รหัสแท็กแบบสั้น (Short Tag ID)</h3>
+          <p style="font-size:12px; color:var(--muted); margin:-6px 0 10px;">
+            ใช้รหัสสั้นๆ (เช่น 4 ตัวอักษร a1b2) เพื่อให้ลิงก์สั้นที่สุดสำหรับเขียนลงแท็ก NFC
+          </p>
+          <div class="flex-row" style="margin-bottom:8px;">
+            <input type="text" id="fTagId" class="flex-1-min0" placeholder="เช่น a1b2" maxlength="16" />
+            <button type="button" class="btn btn-light" id="btnRandomTag">สุ่ม 4 ตัว</button>
+          </div>
+          <button type="button" class="btn btn-dark btn-full" id="btnSwitchTag">เปิด / สลับไปยังรหัสแท็กนี้</button>
+        </section>
+
+        <!-- NFC Writer & 130-Byte Counter -->
+        <section class="card">
+          <div class="nfc-header">
+            <h3 class="card-title" style="margin:0;">เตรียมเขียนลงแท็ก NFC (≤ 130 B)</h3>
+            <span class="byte-badge" id="byteBadge">0 / 130 B</span>
+          </div>
+
+          <div class="url-preview" id="nfcUrlPreview"></div>
+
+          <div class="alert-box alert-warn hidden" id="nfcWarnOver">
+            ⚠️ ขนาดข้อมูล NDEF เกิน 130 ไบต์ (อาจเขียนลง NTAG213 ไม่ได้) แนะนำให้นำลิงก์ด้านบนไปย่อ (เช่น bit.ly, tinyurl) แล้ววางด้านล่างครับ
+          </div>
+
+          <div class="field">
+            <label for="fShortUrl">ลิงก์ย่อ (Short URL — ไม่บังคับ หากลิงก์หลักยาวเกิน)</label>
+            <input type="url" id="fShortUrl" placeholder="https://bit.ly/xxxx" />
+          </div>
+
+          <div class="row-2">
+            <button type="button" class="btn btn-light" id="btnCopyUrl">คัดลอกลิงก์</button>
+            <button type="button" class="btn btn-primary" id="btnWriteNfc">เขียนลงแท็ก NFC</button>
+          </div>
+          <p style="font-size:11.5px; color:var(--muted); margin:8px 0 0;">
+            * การเขียนผ่านเบราว์เซอร์รองรับ Android Chrome หากใช้ iPhone หรือเขียนไม่ติด ให้กด "คัดลอกลิงก์" แล้วนำไปเขียนผ่านแอป NFC Tools
+          </p>
+        </section>
+
+        <!-- Cloud Sync Notice -->
+        <div class="alert-box alert-info hidden" id="cloudHintBox">
+          💡 <strong>สถานะฐานข้อมูล:</strong> เชื่อมต่อ Firebase Project ID: <code>safetytag-aa107</code> แล้ว
+        </div>
+
+        <!-- Edit Form -->
+        <section class="card">
+          <h3 class="card-title">ข้อมูลส่วนตัวและสุขภาพ</h3>
+          <div class="field">
+            <label for="fName">ชื่อ-นามสกุล *</label>
+            <input type="text" id="fName" placeholder="เช่น นายสมชาย ใจดี" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="fNickname">ชื่อเล่น</label>
+              <input type="text" id="fNickname" placeholder="เช่น ลุงเอก" />
+            </div>
+            <div class="field">
+              <label for="fAge">อายุ (ปี)</label>
+              <input type="text" id="fAge" inputmode="numeric" placeholder="เช่น 60" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fBlood">กรุ๊ปเลือด *</label>
+            <select id="fBlood">
+              <option value="O">O</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="AB">AB</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="ไม่ทราบ">ไม่ทราบ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fAllergy">ประวัติแพ้ยา / แพ้อาหาร (เน้นสีแดง)</label>
+            <textarea id="fAllergy" placeholder="เช่น แพ้ยาเพนิซิลลิน, แพ้อาหารทะเล"></textarea>
+          </div>
+          <div class="field">
+            <label for="fDisease">โรคประจำตัว</label>
+            <textarea id="fDisease" placeholder="เช่น ความดันโลหิตสูง, เบาหวาน"></textarea>
+          </div>
+          <div class="field">
+            <label for="fMeds">ยาที่ทานประจำ</label>
+            <textarea id="fMeds" placeholder="ระบุชื่อยาหรือขนาดที่ทาน"></textarea>
+          </div>
+          <div class="field">
+            <label for="fNote">หมายเหตุ / โรงพยาบาลประจำ / สิทธิการรักษา</label>
+            <textarea id="fNote" placeholder="เช่น รพ.วชิระภูเก็ต สิทธิบัตรทอง"></textarea>
+          </div>
+        </section>
+
+        <!-- Emergency Contacts Form -->
+        <section class="card">
+          <h3 class="card-title">ผู้ติดต่อฉุกเฉิน (สูงสุด 3 คน)</h3>
+          <div id="contactsFormContainer"></div>
+        </section>
+
+        <!-- Change PIN -->
+        <section class="card">
+          <h3 class="card-title">ตั้งค่ารหัส PIN หลังบ้าน</h3>
+          <div class="field">
+            <label for="fNewPin">เปลี่ยนรหัส PIN ใหม่ (เว้นว่างไว้หากไม่ต้องการเปลี่ยน)</label>
+            <input type="password" id="fNewPin" inputmode="numeric" maxlength="8" placeholder="ตัวเลข 4-8 หลัก" />
+          </div>
+        </section>
+
+        <button type="button" class="btn btn-primary btn-full" id="btnSaveAll" style="padding:14px; font-size:16px;">
+          บันทึกข้อมูลทั้งหมด
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // ตั้งค่าฐานข้อมูล Firebase Firestore (เชื่อมต่อโปรเจกต์ safetytag-aa107 แล้ว)
+    // =========================================================================
+    const FIREBASE_PROJECT_ID = "safetytag-aa107";
+    const FIRESTORE_COLLECTION = "safety_tags";
+    const NFC_MAX_BYTES = 130;
+
+    // Default sample data
+    const DEFAULT_DATA = {
+      name: "สมชาย ใจดี",
+      nickname: "ชาย",
+      age: "60",
+      blood: "O",
+      allergy: "ไม่มีประวัติแพ้ยา",
+      disease: "ความดันโลหิตสูง",
+      meds: "ยาลดความดัน (ทานหลังอาหารเช้า)",
+      note: "โรงพยาบาลประจำ: รพ.ประจำจังหวัด",
+      shortUrl: "",
+      pin: "1234",
+      contacts: [
+        { name: "สมหญิง ใจดี", rel: "ภรรยา", phone: "0812345678" },
+        { name: "", rel: "", phone: "" },
+        { name: "", rel: "", phone: "" }
+      ]
+    };
+
+    let currentTagId = getTagIdFromUrl();
+    let currentData = structuredClone(DEFAULT_DATA);
+    let isCloudSynced = false;
+
+    // ---------- Helpers ----------
+    function getTagIdFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = (params.get("t") || "default").trim();
+      return raw.replace(/[^a-zA-Z0-9_-]/g, "") || "default";
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function localKey(tagId) {
+      return "safety_tag_v2_" + tagId;
+    }
+
+    // Build clean canonical URL for this tag (no duplicated domain)
+    function buildTagUrl(tagId) {
+      const u = new URL(window.location.href);
+      u.hash = "";
+      u.search = "";
+      if (tagId && tagId !== "default") {
+        u.searchParams.set("t", tagId);
+      }
+      return u.toString();
+    }
+
+    // Accurate NDEF URI Record byte size calculation for NTAG213
+    function calcNdefUriBytes(urlStr) {
+      if (!urlStr) return 0;
+      const prefixes = [
+        "https://www.", "http://www.", "https://", "http://"
+      ];
+      let body = urlStr;
+      for (const p of prefixes) {
+        if (urlStr.startsWith(p)) {
+          body = urlStr.slice(p.length);
+          break;
+        }
+      }
+      const utf8Len = new TextEncoder().encode(body).length;
+      return utf8Len + 6;
+    }
+
+    // ---------- Firestore REST API (Zero external SDK, 4s timeout) ----------
+    function toFirestoreFields(obj) {
+      return {
+        fields: {
+          payload: { stringValue: JSON.stringify(obj) },
+          updatedAt: { stringValue: new Date().toISOString() }
+        }
+      };
+    }
+
+    async function fetchWithTimeout(url, options = {}, ms = 4000) {
+      const ctrl = new AbortController();
+      const id = setTimeout(() => ctrl.abort(), ms);
+      try {
+        return await fetch(url, { ...options, signal: ctrl.signal });
+      } finally {
+        clearTimeout(id);
+      }
+    }
+
+    async function loadFromCloud(tagId) {
+      if (!FIREBASE_PROJECT_ID) return null;
+      const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FIREBASE_PROJECT_ID)}/databases/(default)/documents/${FIRESTORE_COLLECTION}/${encodeURIComponent(tagId)}`;
+      try {
+        const res = await fetchWithTimeout(url, { method: "GET" }, 4000);
+        if (!res.ok) return null;
+        const json = await res.json();
+        const str = json?.fields?.payload?.stringValue;
+        if (!str) return null;
+        isCloudSynced = true;
+        return JSON.parse(str);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function saveToCloud(tagId, data) {
+      if (!FIREBASE_PROJECT_ID) return false;
+      const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FIREBASE_PROJECT_ID)}/databases/(default)/documents/${FIRESTORE_COLLECTION}/${encodeURIComponent(tagId)}`;
+      try {
+        const res = await fetchWithTimeout(url, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(toFirestoreFields(data))
+        }, 4000);
+        isCloudSynced = res.ok;
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // ---------- Data Load & Render ----------
+    function loadLocal(tagId) {
+      try {
+        const raw = localStorage.getItem(localKey(tagId));
+        if (raw) return { ...structuredClone(DEFAULT_DATA), ...JSON.parse(raw) };
+      } catch (e) {}
+      return structuredClone(DEFAULT_DATA);
+    }
+
+    function saveLocal(tagId, data) {
+      try {
+        localStorage.setItem(localKey(tagId), JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function renderPublic() {
+      const d = currentData;
+      document.getElementById("vName").textContent = d.name || "ไม่ระบุชื่อ";
+      const metaParts = [];
+      if (d.nickname) metaParts.push("ชื่อเล่น: " + d.nickname);
+      if (d.age) metaParts.push("อายุ " + d.age + " ปี");
+      document.getElementById("vMeta").textContent = metaParts.join(" • ") || "ข้อมูลฉุกเฉิน";
+      document.getElementById("vBlood").textContent = d.blood || "-";
+      document.getElementById("vAllergy").textContent = d.allergy || "ไม่มีประวัติแพ้ยา";
+      document.getElementById("vDisease").textContent = d.disease || "-";
+      document.getElementById("vMeds").textContent = d.meds || "-";
+      document.getElementById("vNote").textContent = d.note || "-";
+
+      const listEl = document.getElementById("vContacts");
+      listEl.innerHTML = "";
+      const validContacts = (d.contacts || []).filter(c => c.name || c.phone);
+      if (validContacts.length === 0) {
+        listEl.innerHTML = '<p style="font-size:14px; color:var(--muted); margin:0;">ยังไม่ได้ระบุผู้ติดต่อฉุกเฉิน</p>';
+      } else {
+        validContacts.forEach(c => {
+          const cleanTel = (c.phone || "").replace(/[^0-9+*#]/g, "");
+          const row = document.createElement("div");
+          row.className = "contact-item";
+          row.innerHTML = `
+            <div class="contact-text">
+              <p class="contact-name"></p>
+              <p class="contact-rel"></p>
+            </div>
+            ${cleanTel ? `<a class="btn-call" href="tel:${cleanTel}">📞 โทรออก</a>` : ""}
+          `;
+          row.querySelector(".contact-name").textContent = c.name || "ผู้ติดต่อฉุกเฉิน";
+          row.querySelector(".contact-rel").textContent = [c.rel, c.phone].filter(Boolean).join(" • ");
+          listEl.appendChild(row);
+        });
+      }
+    }
+
+    function renderAdmin() {
+      const d = currentData;
+      document.getElementById("adminTagLabel").textContent = currentTagId;
+      document.getElementById("fTagId").value = currentTagId;
+      document.getElementById("fShortUrl").value = d.shortUrl || "";
+      document.getElementById("fName").value = d.name || "";
+      document.getElementById("fNickname").value = d.nickname || "";
+      document.getElementById("fAge").value = d.age || "";
+      document.getElementById("fBlood").value = d.blood || "O";
+      document.getElementById("fAllergy").value = d.allergy || "";
+      document.getElementById("fDisease").value = d.disease || "";
+      document.getElementById("fMeds").value = d.meds || "";
+      document.getElementById("fNote").value = d.note || "";
+      document.getElementById("fNewPin").value = "";
+
+      const syncBadge = document.getElementById("syncBadge");
+      const cloudHint = document.getElementById("cloudHintBox");
+      if (FIREBASE_PROJECT_ID && isCloudSynced) {
+        syncBadge.textContent = "ซิงก์ Cloud แล้ว";
+        syncBadge.classList.add("cloud");
+        cloudHint.classList.add("hidden");
+      } else if (FIREBASE_PROJECT_ID) {
+        syncBadge.textContent = "Cloud (รอซิงก์)";
+        syncBadge.classList.remove("cloud");
+        cloudHint.classList.add("hidden");
+      } else {
+        syncBadge.textContent = "โหมดในเครื่อง";
+        syncBadge.classList.remove("cloud");
+        cloudHint.classList.remove("hidden");
+      }
+
+      // Render 3 contact slots
+      const container = document.getElementById("contactsFormContainer");
+      container.innerHTML = "";
+      const contacts = d.contacts || [];
+      for (let i = 0; i < 3; i++) {
+        const c = contacts[i] || { name: "", rel: "", phone: "" };
+        const box = document.createElement("div");
+        box.className = "contact-edit-box";
+        box.innerHTML = `
+          <div style="font-size:12px; font-weight:800; color:#4b5563; margin-bottom:8px;">ผู้ติดต่อคนที่ ${i + 1}</div>
+          <div class="field">
+            <input type="text" id="cName${i}" placeholder="ชื่อผู้ติดต่อ" />
+          </div>
+          <div class="row-2">
+            <input type="text" id="cRel${i}" placeholder="ความสัมพันธ์ (เช่น ภรรยา)" />
+            <input type="tel" id="cPhone${i}" placeholder="เบอร์โทรศัพท์" />
+          </div>
+        `;
+        container.appendChild(box);
+        document.getElementById(`cName${i}`).value = c.name || "";
+        document.getElementById(`cRel${i}`).value = c.rel || "";
+        document.getElementById(`cPhone${i}`).value = c.phone || "";
+      }
+
+      updateNfcPreview();
+    }
+
+    function getActiveNfcTargetUrl() {
+      const shortVal = document.getElementById("fShortUrl").value.trim();
+      if (shortVal) return shortVal;
+      const tagVal = document.getElementById("fTagId").value.trim().replace(/[^a-zA-Z0-9_-]/g, "") || currentTagId;
+      return buildTagUrl(tagVal);
+    }
+
+    function updateNfcPreview() {
+      const targetUrl = getActiveNfcTargetUrl();
+      const bytes = calcNdefUriBytes(targetUrl);
+      document.getElementById("nfcUrlPreview").textContent = targetUrl;
+
+      const badge = document.getElementById("byteBadge");
+      badge.textContent = `${bytes} / ${NFC_MAX_BYTES} B`;
+      const isOver = bytes > NFC_MAX_BYTES;
+      badge.classList.toggle("over", isOver);
+      document.getElementById("nfcWarnOver").classList.toggle("hidden", !isOver);
+    }
+
+    // ---------- Hidden 5-Tap & #edit Trigger ----------
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById("secretTrigger").addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        openPinModal();
+      } else {
+        tapTimer = setTimeout(() => { tapCount = 0; }, 3000);
+      }
+    });
+
+    function openPinModal() {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinError").classList.add("hidden");
+      document.getElementById("pinModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("pinInput").focus(), 100);
+    }
+
+    function closePinModal() {
+      document.getElementById("pinModal").classList.add("hidden");
+    }
+
+    function verifyPin() {
+      const entered = document.getElementById("pinInput").value.trim();
+      const actualPin = currentData.pin || "1234";
+      if (entered === actualPin) {
+        closePinModal();
+        renderAdmin();
+        document.getElementById("adminView").classList.remove("hidden");
+      } else {
+        document.getElementById("pinError").classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("btnCancelPin").addEventListener("click", closePinModal);
+    document.getElementById("btnConfirmPin").addEventListener("click", verifyPin);
+    document.getElementById("pinInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyPin();
+    });
+
+    document.getElementById("btnCloseAdmin").addEventListener("click", () => {
+      document.getElementById("adminView").classList.add("hidden");
+      if (window.location.hash === "#edit") {
+        history.replaceState(null, "", buildTagUrl(currentTagId));
+      }
+    });
+
+    // ---------- Admin Actions ----------
+    document.getElementById("btnRandomTag").addEventListener("click", () => {
+      const chars = "abcdefghjkmnpqrstuvwxyz23456789";
+      let id = "";
+      for (let i = 0; i < 4; i++) id += chars[Math.floor(Math.random() * chars.length)];
+      document.getElementById("fTagId").value = id;
+      updateNfcPreview();
+    });
+
+    document.getElementById("fTagId").addEventListener("input", updateNfcPreview);
+    document.getElementById("fShortUrl").addEventListener("input", updateNfcPreview);
+
+    document.getElementById("btnSwitchTag").addEventListener("click", async () => {
+      const newId = document.getElementById("fTagId").value.trim().replace(/[^a-zA-Z0-9_-]/g, "");
+      if (!newId) {
+        showToast("กรุณากรอกรหัสแท็ก");
+        return;
+      }
+      currentTagId = newId;
+      isCloudSynced = false;
+      history.replaceState(null, "", buildTagUrl(currentTagId));
+      currentData = loadLocal(currentTagId);
+      renderPublic();
+      renderAdmin();
+      showToast("สลับไปยังแท็ก: " + currentTagId);
+      const cloudData = await loadFromCloud(currentTagId);
+      if (cloudData) {
+        currentData = { ...structuredClone(DEFAULT_DATA), ...cloudData };
+        saveLocal(currentTagId, currentData);
+        renderPublic();
+        renderAdmin();
+      }
+    });
+
+    document.getElementById("btnCopyUrl").addEventListener("click", async () => {
+      const url = getActiveNfcTargetUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("คัดลอกลิงก์แล้ว!");
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("คัดลอกลิงก์แล้ว!");
+      }
+    });
+
+    document.getElementById("btnWriteNfc").addEventListener("click", async () => {
+      const url = getActiveNfcTargetUrl();
+      const bytes = calcNdefUriBytes(url);
+      if (bytes > NFC_MAX_BYTES) {
+        showToast("ลิงก์เกิน 130 ไบต์ กรุณาย่อลิงก์ก่อนครับ");
+        return;
+      }
+      if (!("NDEFReader" in window)) {
+        showToast("เบราว์เซอร์นี้ไม่รองรับ Web NFC กรุณากดคัดลอกลิงก์ไปใช้กับแอป NFC Tools");
+        return;
+      }
+      try {
+        showToast("นำแท็ก NFC มาแตะที่ด้านหลังเครื่อง...");
+        const ndef = new NDEFReader();
+        await ndef.write({ records: [{ recordType: "url", data: url }] });
+        showToast("เขียนข้อมูลลงแท็ก NFC สำเร็จ!");
+      } catch (err) {
+        showToast("เขียน NFC ไม่สำเร็จ: " + (err.message || "ลองใหม่อีกครั้ง"));
+      }
+    });
+
+    document.getElementById("btnSaveAll").addEventListener("click", async () => {
+      const newPin = document.getElementById("fNewPin").value.trim();
+      const contacts = [];
+      for (let i = 0; i < 3; i++) {
+        contacts.push({
+          name: document.getElementById(`cName${i}`).value.trim(),
+          rel: document.getElementById(`cRel${i}`).value.trim(),
+          phone: document.getElementById(`cPhone${i}`).value.trim()
+        });
+      }
+
+      currentData = {
+        ...currentData,
+        name: document.getElementById("fName").value.trim() || "ไม่ระบุชื่อ",
+        nickname: document.getElementById("fNickname").value.trim(),
+        age: document.getElementById("fAge").value.trim(),
+        blood: document.getElementById("fBlood").value,
+        allergy: document.getElementById("fAllergy").value.trim() || "ไม่มีประวัติแพ้ยา",
+        disease: document.getElementById("fDisease").value.trim() || "-",
+        meds: document.getElementById("fMeds").value.trim() || "-",
+        note: document.getElementById("fNote").value.trim() || "-",
+        shortUrl: document.getElementById("fShortUrl").value.trim(),
+        pin: newPin.length >= 4 ? newPin : (currentData.pin || "1234"),
+        contacts
+      };
+
+      saveLocal(currentTagId, currentData);
+      renderPublic();
+
+      if (FIREBASE_PROJECT_ID) {
+        const ok = await saveToCloud(currentTagId, currentData);
+        renderAdmin();
+        showToast(ok ? "บันทึกและซิงก์ขึ้น Cloud เรียบร้อย!" : "บันทึกในเครื่องแล้ว (ซิงก์ Cloud ไม่สำเร็จ)");
+      } else {
+        renderAdmin();
+        showToast("บันทึกข้อมูลเรียบร้อย!");
+      }
+    });
+
+    // ---------- Initial Boot (Instant Render + Background Cloud Sync) ----------
+    (async function init() {
+      currentData = loadLocal(currentTagId);
+      renderPublic();
+
+      if (window.location.hash === "#edit") {
+        openPinModal();
+      }
+
+      if (FIREBASE_PROJECT_ID) {
+        const cloudData = await loadFromCloud(currentTagId);
+        if (cloudData) {
+          currentData = { ...structuredClone(DEFAULT_DATA), ...cloudData };
+          saveLocal(currentTagId, currentData);
+          renderPublic();
+          if (!document.getElementById("adminView").classList.contains("hidden")) {
+            renderAdmin();
+          }
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
